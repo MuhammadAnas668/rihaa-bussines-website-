@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign up — Rihaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ecommerce.css">
+</head>
+<body>
+  <div id="site-chrome-top"></div>
+  <div class="auth-page">
+    <div class="account-tabs">
+      <a href="#login" class="is-active" data-auth-tab="login">Login</a>
+      <a href="#signup" data-auth-tab="signup">Sign up</a>
+    </div>
+    <div class="account-panel is-active" data-auth-panel="login">
+      <h1>Login</h1>
+      <form class="form-stack" id="login-form">
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button type="submit" class="btn btn--dark btn--block">Login</button>
+      </form>
+    </div>
+    <div class="account-panel" data-auth-panel="signup">
+      <h1>Create account</h1>
+      <form class="form-stack" id="signup-form">
+        <label>Full name<input name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Phone<input name="phone"></label>
+        <label>Password<input type="password" name="password" required minlength="6"></label>
+        <button type="submit" class="btn btn--dark btn--block">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div id="site-chrome-bottom"></div>
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (getCurrentUser()) { location.href = 'account.html'; return; }
+      const tabs = document.querySelectorAll('[data-auth-tab]');
+      const panels = document.querySelectorAll('[data-auth-panel]');
+      function show(id) {
+        tabs.forEach((t) => t.classList.toggle('is-active', t.getAttribute('data-auth-tab') === id));
+        panels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-auth-panel') === id));
+      }
+      tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(t.getAttribute('data-auth-tab')); }));
+      if (location.hash === '#signup') show('signup');
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const r = loginUser(fd.get('email'), fd.get('password'));
+        if (r.ok) { showToast('Welcome back'); location.href = 'account.html'; }
+        else showToast(r.message);
+      });
+      document.getElementById('signup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const r = registerUser({ name: fd.get('name'), email: fd.get('email'), password: fd.get('password'), phone: fd.get('phone') });
+        if (r.ok) { showToast('Account created'); location.href = 'account.html'; }
+        else showToast(r.message);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rihaa — Women Eastern Fashion</title>
+  <meta name="description" content="Explore our latest Stitched and Unstitched collections. Heritage handloom styled for the modern woman.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ecommerce.css">
+</head>
+<body data-nav="home">
+  <div id="site-chrome-top"></div>
+
+  <section class="hero-slider" aria-label="Featured">
+    <div class="hero-slider__slide is-active" data-hero-slide>
+      <img src="assets/hero.jpg" alt="Rihaa collection">
+      <div class="hero-slider__caption">
+        <div>
+          <p class="hero-banner__eyebrow">Welcome to Rihaa</p>
+          <h1>Explore our latest Stitched and Unstitched collections</h1>
+          <p style="margin:0 0 24px;opacity:.9">Heritage handloom styled for the modern woman.</p>
+          <a href="shop.html" class="btn btn--light">Shop Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slider__slide" data-hero-slide>
+      <img src="assets/model-banarasi.jpg" alt="Designer edit">
+      <div class="hero-slider__caption">
+        <div>
+          <p class="hero-banner__eyebrow">Designer</p>
+          <h1>Signature atelier pieces</h1>
+          <p style="margin:0 0 24px;opacity:.9">Limited edits with intricate hand work.</p>
+          <a href="designer.html" class="btn btn--light">View Designer</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slider__slide" data-hero-slide>
+      <img src="assets/model-chiffon.jpg" alt="Separates">
+      <div class="hero-slider__caption">
+        <div>
+          <p class="hero-banner__eyebrow">Separates</p>
+          <h1>Dupattas &amp; wraps to complete your look</h1>
+          <p style="margin:0 0 24px;opacity:.9">Your obsession starts here.</p>
+          <a href="separates.html" class="btn btn--light">Shop Separates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop-section">
+    <div class="container">
+      <div class="shop-section__head">
+        <h2 class="shop-section__title">SEPARATES</h2>
+        <a href="separates.html" class="shop-section__link">View All</a>
+      </div>
+      <div class="product-grid" id="grid-separates"></div>
+    </div>
+  </section>
+
+  <section class="shop-section" style="background:var(--bg-soft);padding-bottom:56px">
+    <div class="container">
+      <div class="shop-section__head">
+        <div>
+          <h2 class="shop-section__title">New And Trending</h2>
+          <p style="margin:8px 0 0;color:var(--text-muted);max-width:520px">Our heritage handloom is styled for the modern woman with contemporary accents.</p>
+        </div>
+        <a href="shop.html" class="shop-section__link">View All</a>
+      </div>
+      <div class="product-grid" id="grid-trending"></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__item">Your Obsession Starts Here</span>
+      <span class="marquee__item">30 Days Free Returns</span>
+      <span class="marquee__item">Your Obsession Starts Here</span>
+      <span class="marquee__item">30 Days Free Returns</span>
+      <span class="marquee__item">Your Obsession Starts Here</span>
+      <span class="marquee__item">30 Days Free Returns</span>
+      <span class="marquee__item">Your Obsession Starts Here</span>
+      <span class="marquee__item">30 Days Free Returns</span>
+    </div>
+  </div>
+
+  <div class="container features">
+    <div class="features__item"><h3>Free Delivery</h3><p>Contact for more details</p></div>
+    <div class="features__item"><h3>Trusted Shopping</h3><p>Easy exchange &amp; returns</p></div>
+    <div class="features__item"><h3>Secure Checkout</h3><p>Multiple payment options</p></div>
+    <div class="features__item"><h3>Customer Service</h3><p>Mon–Sat, 9am–6pm</p></div>
+  </div>
+
+  <div class="container about-strip">
+    <p>At Rihaa we pay tribute to reviving the art of our talented craftsmanship.</p>
+  </div>
+
+  <div id="site-chrome-bottom"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProductGrid(document.getElementById('grid-separates'), getProductsByCollection('separates').slice(0, 8));
+      renderProductGrid(document.getElementById('grid-trending'), getProductsBySection('trending').slice(0, 12));
+      bindProductCardEvents(document);
+      initHeroSlider();
+    });
+  </script>
+</body>
+</html>
